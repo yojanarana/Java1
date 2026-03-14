@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cookie Management</title>
+
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+        table {
+            margin-top: 15px;
+        }
+        input {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h2>COOKIE HANDLING USING JAVASCRIPT</h2>
+
+<!-- Add Cookie -->
+<h3>a. Add Cookie (Key & Value)</h3>
+Key: <input type="text" id="key"><br>
+Value: <input type="text" id="value"><br>
+<button onclick="addCookie()">Add Cookie</button>
+
+<hr>
+
+<!-- Read Cookie -->
+<h3>b. Read Cookie by Key</h3>
+Enter Key: <input type="text" id="readKey">
+<button onclick="readCookie()">Read Cookie</button>
+<p id="readResult"></p>
+
+<hr>
+
+<!-- Delete Cookie -->
+<h3>d. Delete Cookie by Key</h3>
+Enter Key: <input type="text" id="deleteKey">
+<button onclick="deleteCookie()">Delete Cookie</button>
+<p id="deleteResult"></p>
+
+<hr>
+
+<!-- Delete All Cookies -->
+<h3>e. Delete ALL Cookies</h3>
+<button onclick="deleteAllCookies()">Delete All</button>
+
+<hr>
+
+<!-- Display All Cookies -->
+<h3>c. Display All Cookies</h3>
+<button onclick="displayCookies()">Show Cookies</button>
+<div id="cookieTable"></div>
+
+
+<script>
+
+// a. Add Cookie
+function addCookie() {
+    let key = document.getElementById("key").value.trim();
+    let value = document.getElementById("value").value.trim();
+
+    if (!key || !value) {
+        alert("Please enter both key and value!");
+        return;
+    }
+
+    // Add cookie with SameSite and encoding
+    document.cookie = `${key}=${encodeURIComponent(value)}; path=/; SameSite=Lax`;
+
+    alert("Cookie Added! Now click 'Show Cookies' to view it.");
+}
+
+
+// b. Read Cookie by Key
+function readCookie() {
+    let key = document.getElementById("readKey").value.trim();
+    let cookies = document.cookie.split("; ");
+    let found = false;
+
+    for (let c of cookies) {
+        let [cookieKey, cookieValue] = c.split("=");
+
+        if (cookieKey === key) {
+            document.getElementById("readResult").innerText = 
+                "Value: " + decodeURIComponent(cookieValue);
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        document.getElementById("readResult").innerText = "Cookie not found!";
+    }
+}
+
+
+// c. Display All Cookies
+function displayCookies() {
+    let cookies = document.cookie.split("; ");
+    let output = "<table><tr><th>Key</th><th>Value</th></tr>";
+
+    if (document.cookie === "") {
+        document.getElementById("cookieTable").innerHTML = 
+            "<p>No cookies found!</p>";
+        return;
+    }
+
+    cookies.forEach(c => {
+        let [key, value] = c.split("=");
+        output += `<tr><td>${key}</td><td>${decodeURIComponent(value)}</td></tr>`;
+    });
+
+    output += "</table>";
+    document.getElementById("cookieTable").innerHTML = output;
+}
+
+
+// d. Delete Cookie by Key
+function deleteCookie() {
+    let key = document.getElementById("deleteKey").value.trim();
+
+    document.cookie = `${key}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; SameSite=Lax`;
+    document.getElementById("deleteResult").innerText = "Cookie deleted (if existed).";
+}
+
+
+// e. Delete ALL Cookies
+function deleteAllCookies() {
+    let cookies = document.cookie.split("; ");
+
+    cookies.forEach(c => {
+        let [key] = c.split("=");
+        document.cookie = `${key}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; SameSite=Lax`;
+    });
+
+    alert("All cookies deleted!");
+}
+
+</script>
+
+</body>
+</html>

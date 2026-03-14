@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog Object Example</title>
+</head>
+<body>
+
+    <h2>Dog Object</h2>
+
+    <script>
+        // a. Create an empty object called dog
+        let dog = {};
+
+        // b. Print the dog object on the console
+        console.log("Empty dog object:", dog);
+
+        // c. Add properties: name, legs, color, age, bark (method)
+        dog.name = "Bam";
+        dog.legs = 4;
+        dog.color = "Black";
+        dog.age = 3;
+        dog.bark = function () {
+            return "woof woof";
+        };
+
+        // d. Get and print the values from the dog object
+        console.log("Dog Name:", dog.name);
+        console.log("Dog Legs:", dog.legs);
+        console.log("Dog Color:", dog.color);
+        console.log("Dog Age:", dog.age);
+        console.log("Dog Bark Sound:", dog.bark());
+
+        // e. Set new properties: breed, getDogInfo (method)
+        dog.breed = "Doberman Pinscher";
+        dog.getDogInfo = function () {
+            return `Name: ${this.name}, Color: ${this.color}, Age: ${this.age}, Breed: ${this.breed}`;
+        };
+
+        // Print updated dog object
+        console.log("Updated Dog Object:", dog);
+
+        // Show dog info using method
+        console.log(dog.getDogInfo());
+    </script>
+
+</body>
+</html>

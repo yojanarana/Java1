@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Choices</title>
+</head>
+<body>
+   <h2>Color Choices</h2>
+  <pre id="result"></pre>
+
+  <script>
+    const color = ["Blue", "Green", "Red", "Orange", "Violet", "Indigo", "Yellow"];
+    const o = ["th","st","nd","rd"];
+
+    let output = "";
+
+    for (let i = 0; i < color.length; i++) {
+      let choiceNumber = i + 1;
+      let suffix;
+
+      if (choiceNumber == 1) {
+        suffix = o[1]; // "st"
+      } else if (choiceNumber == 2) {
+        suffix = o[2]; // "nd"
+      } else if (choiceNumber == 3) {
+        suffix = o[3]; // "rd"
+      } else {
+        suffix = o[0]; // "th"
+      }
+
+      output += choiceNumber + suffix + " choice is " + color[i] + ".\n";
+    }
+
+    document.getElementById("result").textContent = output;
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capitalize</title>
+</head>
+<body>
+  <h2>Capitalize First Letter of Each Word</h2>
+
+  <input type="text" id="strInput" placeholder="Enter a string">
+  <button onclick="capitalizeAndShow()">Capitalize</button>
+
+  <p id="result"></p>
+
+  <script>
+    function capitalizeWords(str) {
+      return str
+        .split(" ")
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+    }
+
+    function capitalizeAndShow() {
+      const input = document.getElementById("strInput").value;
+      document.getElementById("result").textContent =
+        "Result: " + capitalizeWords(input);
+    }
+  </script>
+</body>
+</html>

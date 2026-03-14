@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check Array</title>
+</head>
+<body>
+  <h2>Check if Input is an Array</h2>
+  <pre id="result"></pre>
+
+  <script>
+    function isArray(input) {
+      return Array.isArray(input);
+    }
+
+    let output = "";
+    output += isArray([1, 2, 3]) + "\n";
+    output += isArray("Hello") + "\n";
+    output += isArray({a:1, b:2}) + "\n";
+    output += isArray([]) + "\n";
+
+    document.getElementById("result").textContent = output;
+  </script>
+</body>
+</html>

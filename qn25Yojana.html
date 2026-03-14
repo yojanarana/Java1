@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Person Account Builder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+    }
+    input {
+      padding: 5px;
+      width: 250px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px 16px;
+    }
+    #output {
+      margin-top: 20px;
+      font-weight: bold;
+      color: teal;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <h2>Create Person Account</h2>
+
+  <form id="accountForm">
+    <label>First Name: <input type="text" id="firstName" required></label>
+    <label>Last Name: <input type="text" id="lastName" required></label>
+    <label>Income Description: <input type="text" id="incomeDesc"></label>
+    <label>Income Amount: <input type="number" id="incomeAmt"></label>
+    <label>Expense Description: <input type="text" id="expenseDesc"></label>
+    <label>Expense Amount: <input type="number" id="expenseAmt"></label>
+    <button type="submit">Create Account</button>
+  </form>
+
+  <p id="output"></p>
+
+  <script>
+    document.getElementById("accountForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const firstName = document.getElementById("firstName").value;
+      const lastName = document.getElementById("lastName").value;
+      const incomeDesc = document.getElementById("incomeDesc").value;
+      const incomeAmt = parseFloat(document.getElementById("incomeAmt").value) || 0;
+      const expenseDesc = document.getElementById("expenseDesc").value;
+      const expenseAmt = parseFloat(document.getElementById("expenseAmt").value) || 0;
+
+      const personAccount = {
+        firstName,
+        lastName,
+        incomes: {},
+        expenses: {},
+
+        addIncome(desc, amount) {
+          this.incomes[desc] = (this.incomes[desc] || 0) + amount;
+        },
+        addExpense(desc, amount) {
+          this.expenses[desc] = (this.expenses[desc] || 0) + amount;
+        },
+        totalIncome() {
+          return Object.values(this.incomes).reduce((a, b) => a + b, 0);
+        },
+        totalExpense() {
+          return Object.values(this.expenses).reduce((a, b) => a + b, 0);
+        },
+        accountBalance() {
+          return this.totalIncome() - this.totalExpense();
+        },
+        accountInfo() {
+          return `${this.firstName} ${this.lastName}\nTotal Income: ${this.totalIncome()}\nTotal Expense: ${this.totalExpense()}\nBalance: ${this.accountBalance()}`;
+        }
+      };
+
+      if (incomeDesc && incomeAmt > 0) {
+        personAccount.addIncome(incomeDesc, incomeAmt);
+      }
+      if (expenseDesc && expenseAmt > 0) {
+        personAccount.addExpense(expenseDesc, expenseAmt);
+      }
+
+      document.getElementById("output").textContent = personAccount.accountInfo();
+      console.log("Full Account Object:", personAccount);
+    });
+  </script>
+</body>
+</html>

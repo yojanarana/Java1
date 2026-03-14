@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check Blank String</title>
+</head>
+<body>
+  <h2>Check if String is Blank</h2>
+  <p id="result"></p>
+
+  <script>
+    function isBlank(str) {
+      return (!str || str.trim().length == 0);
+    }
+
+    const test1 = "";             
+    const test2 = "   ";           
+    const test3 = "Hello";         
+
+    document.getElementById("result").textContent =
+      "Test1: " + isBlank(test1) + "\n" +
+      "Test2: " + isBlank(test2) + "\n" +
+      "Test3: " + isBlank(test3);
+  </script>
+</body>
+</html>

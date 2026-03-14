@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Difference</title>
+</head>
+<body>
+     <h2>Time Difference in Days</h2>
+
+  <form id="dateForm">
+    <label for="start">Start Date:</label>
+    <input type="date" id="start" required><br><br>
+
+    <label for="end">End Date:</label>
+    <input type="date" id="end" required><br><br>
+
+    <button type="submit">Calculate Difference</button>
+  </form>
+
+  <p id="result"></p>
+
+  <script>
+    document.getElementById("dateForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const startDate = new Date(document.getElementById("start").value);
+      const endDate = new Date(document.getElementById("end").value);
+
+      const diffTime = Math.abs(endDate - startDate);
+      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+      document.getElementById("result").textContent = `Time difference: ${diffDays} days`;
+    });
+  </script>
+
+
+</body>
+</html>

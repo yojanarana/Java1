@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sort Array Items</title>
+</head>
+<body>
+  <h2>Sort Array Items</h2>
+
+  <p id="result"></p>
+
+  <script>
+    const myArray = [34, 7, 23, 32, 5, 62];
+
+    const sortedArray = myArray.sort((a, b) => a - b);
+
+    document.getElementById("result").textContent =
+      "Original Array: " + myArray.join(", ") + "\n" +
+      "Sorted Array: " + sortedArray.join(", ");
+  </script>
+</body>
+</html>

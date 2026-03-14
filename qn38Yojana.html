@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Paragraph Event Buttons</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      text-align: center;
+    }
+    #para {
+      margin: 20px auto;
+      padding: 20px;
+      width: 60%;
+      font-size: 12pt;
+      background-color: #f0f0f0;
+      border-radius: 10px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 20px;
+      font-size: 14px;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+    .blue { background-color: blue; }
+    .light-orange { background-color: orange; }
+    .green { background-color: green; }
+    .purple { background-color: purple; }
+    .red { background-color: red; }
+  </style>
+</head>
+<body>
+
+  <h2>Paragraph Event Buttons</h2>
+
+  <p id="para">This is a sample paragraph. Use the buttons below to manipulate its style and visibility.</p>
+
+  <div>
+    <button class="blue" onclick="changeBodyBackground()">Change Background</button>
+    <button class="light-orange" onclick="changeParaBackground()">Change Paragraph Background</button>
+    <button class="light-orange" onclick="hidePara()">Hide Paragraph</button>
+    <button class="green" onclick="showPara()">Show Paragraph</button>
+    <button class="purple" onclick="increaseFont()">Increase Font Size by 2pt</button>
+    <button class="green" onclick="decreaseFont()">Decrease Font Size by 2pt</button>
+    <button class="red" onclick="resetFont()">Reset Font to 12pt</button>
+    <button class="blue" onclick="changeTextColor()">Change Text Color</button>
+  </div>
+
+  <script>
+    const para = document.getElementById("para");
+
+    function changeBodyBackground() {
+      document.body.style.backgroundColor = "#add8e6"; // light blue
+    }
+
+    function changeParaBackground() {
+      para.style.backgroundColor = "#ffe4b5"; // light orange
+    }
+
+    function hidePara() {
+      para.style.display = "none";
+    }
+
+    function showPara() {
+      para.style.display = "block";
+    }
+
+    function increaseFont() {
+      const currentSize = parseFloat(window.getComputedStyle(para).fontSize);
+      para.style.fontSize = (currentSize + 2) + "pt";
+    }
+
+    function decreaseFont() {
+      const currentSize = parseFloat(window.getComputedStyle(para).fontSize);
+      para.style.fontSize = (currentSize - 2) + "pt";
+    }
+
+    function resetFont() {
+      para.style.fontSize = "12pt";
+    }
+
+    function changeTextColor() {
+      para.style.color = "blue";
+    }
+  </script>
+
+</body>
+</html>

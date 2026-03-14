@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remove Characters from String</title>
+</head>
+<body>
+  <title>Remove Characters from String</title>
+</head>
+<body>
+  <h2>Remove Characters from String</h2>
+  <p id="result"></p>
+
+  <script>
+    function removeChars(str, start, count) {
+      return str.slice(0, start) + str.slice(start + count);
+    }
+
+    const original = "JavaScript";
+    const modified = removeChars(original, 4, 6); 
+    document.getElementById("result").textContent =
+      "Original: " + original + "\nModified: " + modified;
+  </script>
+</body>
+</html>

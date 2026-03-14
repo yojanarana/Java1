@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Challenge Tracker</title>
+</head>
+<body>
+  <div class="wrapper" style="text-align: center; font-family: Arial;">
+    <h1 id="title">Asabeneh Yetayeh challenges in <span id="year">2020</span></h1>
+    <h2>30DaysOfJavaScript Challenge</h2>
+    <h3 id="datetime"></h3>
+    <ul style="list-style: none; padding: 0;">
+      <li>Python Challenge Done</li>
+      <li>JavaScript Challenge Ongoing</li>
+      <li>React Challenge Coming</li>
+      <li>FullStack Challenge Coming</li>
+      <li>DataAnalysis Challenge Coming</li>
+      <li>ReactNative Challenge Coming</li>
+      <li>MachineLearning Challenge Coming</li>
+    </ul>
+  </div>
+
+  <script>
+    // a. Change year color every second
+    const yearSpan = document.getElementById("year");
+    setInterval(() => {
+      yearSpan.style.color = getRandomColor();
+    }, 1000);
+
+    // b. Update and style date/time every second
+    const datetime = document.getElementById("datetime");
+    setInterval(() => {
+      const now = new Date();
+      datetime.textContent = now.toLocaleString();
+      datetime.style.backgroundColor = getRandomColor();
+      datetime.style.padding = "10px";
+      datetime.style.display = "inline-block";
+      datetime.style.marginTop = "10px";
+    }, 1000);
+
+    // c–e. Style challenges based on status
+    const listItems = document.querySelectorAll("ul li");
+    listItems.forEach(li => {
+      const text = li.textContent.toLowerCase();
+      li.style.padding = "10px";
+      li.style.margin = "5px auto";
+      li.style.width = "60%";
+      li.style.borderRadius = "5px";
+      li.style.color = "white";
+
+      if (text.includes("done")) {
+        li.style.backgroundColor = "green";
+      } else if (text.includes("ongoing")) {
+        li.style.backgroundColor = "orange";
+      } else if (text.includes("coming")) {
+        li.style.backgroundColor = "red";
+      }
+    });
+
+    // Utility: Random hex color
+    function getRandomColor() {
+      return `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`;
+    }
+  </script>
+</body>
+</html>

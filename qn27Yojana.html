@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Manipulation Task</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    p {
+      padding: 10px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <h2>📄 Paragraph DOM Manipulation</h2>
+
+  <!-- a. Four paragraph elements -->
+  <p>First paragraph</p>
+  <p>Second paragraph</p>
+  <p>Third paragraph</p>
+  <p>Fourth paragraph</p>
+
+  <script>
+    // a. Get the first paragraph using tag name
+    const firstPara = document.querySelector("p");
+    console.log("First paragraph:", firstPara.textContent);
+
+    // b. Assign IDs to each paragraph and get them by ID
+    const allParas = document.querySelectorAll("p");
+    allParas[0].id = "para1";
+    allParas[1].id = "para2";
+    allParas[2].id = "para3";
+    allParas[3].id = "para4";
+
+    console.log("By ID:");
+    console.log(document.querySelector("#para1").textContent);
+    console.log(document.querySelector("#para2").textContent);
+    console.log(document.querySelector("#para3").textContent);
+    console.log(document.querySelector("#para4").textContent);
+
+    // c. Get all paragraphs as NodeList
+    const nodeList = document.querySelectorAll("p");
+
+    // d. Loop through NodeList and get text content
+    console.log("All paragraph texts:");
+    nodeList.forEach((p, i) => {
+      console.log(`Paragraph ${i + 1}:`, p.textContent);
+    });
+
+    // e. Set text content to fourth paragraph
+    nodeList[3].textContent = "Fourth Paragraph";
+
+    // f. Set id and class attributes using different methods
+    nodeList.forEach((p, i) => {
+      p.setAttribute("data-index", i + 1); // custom attribute
+      p.className = `para-class-${i + 1}`; // class via className
+    });
+
+    // g. Change style of each paragraph
+    nodeList.forEach((p) => {
+      p.style.border = "1px solid #ccc";
+      p.style.padding = "10px";
+      p.style.fontSize = "16px";
+      p.style.fontFamily = "Verdana";
+      p.style.backgroundColor = "#f9f9f9";
+    });
+
+    // h. Color first & third green, second & fourth red
+    nodeList.forEach((p, i) => {
+      if (i === 0 || i === 2) {
+        p.style.color = "green";
+      } else {
+        p.style.color = "red";
+      }
+    });
+
+    // i. Set text content, id and class to each paragraph
+    nodeList.forEach((p, i) => {
+      p.textContent = `Paragraph ${i + 1}`;
+      p.id = `para${i + 1}`;
+      p.className = `styled-para-${i + 1}`;
+    });
+  </script>
+</body>
+</html>

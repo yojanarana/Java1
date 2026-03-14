@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Days Until Christmas</title>
+</head>
+<body>
+  <h2>Days Left Until Next Christmas</h2>
+  <p id="result"></p>
+
+  <script>
+    function daysUntilChristmas() {
+      const today = new Date();
+      let year = today.getFullYear();
+
+      let christmas = new Date(year, 11, 25); // Month is 0-based (11 = December)
+
+      if (today > christmas) {
+        christmas = new Date(year + 1, 11, 25);
+      }
+
+      const diff = christmas - today;
+
+      
+      const daysLeft = Math.ceil(diff / (1000 * 60 * 60 * 24));
+      return daysLeft;
+    }
+
+    document.getElementById("result").textContent =
+      "Days left until Christmas: " + daysUntilChristmas();
+  </script>
+</body>
+</html>

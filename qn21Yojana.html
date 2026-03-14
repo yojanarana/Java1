@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weekend Dates Finder</title>
+</head>
+<body>
+  <h1>Upcoming Weekend Dates</h1>
+  <ul id="weekendList"></ul>
+  <button onclick="showWeekendDates()">Refresh</button>
+
+  <script>
+    function getWeekendDates(fromDate = new Date()) {
+      const weekend = [];
+      let date = new Date(fromDate);
+
+      for (let i = 0; i < 7; i++) {
+        const day = date.getDay(); // 0 = Sunday, 6 = Saturday
+        if (day == 6 || day == 0) {
+          weekend.push(new Date(date));
+        }
+        date.setDate(date.getDate() + 1);
+      }
+      return weekend;
+    }
+
+    function showWeekendDates() {
+      const weekendDates = getWeekendDates();
+      const list = document.getElementById("weekendList");
+      list.innerHTML = ""; // Clear previous entries
+
+      weekendDates.forEach((d, i) => {
+        const li = document.createElement("li");
+        li.textContent = "Weekend " + (i + 1) + ": " + d.toDateString();
+        list.appendChild(li);
+      });
+    }
+
+    showWeekendDates();
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Current Date</title>
+</head>
+<body>
+  <h2>Current Date in Different Formats</h2>
+  <pre id="output"></pre>
+
+  <script>
+    function formatDate() {
+      const today = new Date();
+
+      const day = String(today.getDate()).padStart(2, '0');
+      const month = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+      const year = today.getFullYear();
+
+      const monthNames = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      const weekdayNames = [
+        "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
+      ];
+
+      const mm_dd_yyyy = `${month}-${day}-${year}`;
+      const mm_dd_yyyy_slash = `${month}/${day}/${year}`;
+      const dd_mm_yyyy = `${day}-${month}-${year}`;
+      const dd_mm_yyyy_slash = `${day}/${month}/${year}`;
+      const yyyy_month_day = `${year} ${monthNames[today.getMonth()]} ${weekdayNames[today.getDay()]}`;
+
+      const output = `
+mm-dd-yyyy: ${mm_dd_yyyy}
+mm/dd/yyyy: ${mm_dd_yyyy_slash}
+dd-mm-yyyy: ${dd_mm_yyyy}
+dd/mm/yyyy: ${dd_mm_yyyy_slash}
+yyyy month date day: ${yyyy_month_day}
+      `;
+
+      document.getElementById("output").textContent = output;
+    }
+
+    // Run on page load
+    formatDate();
+  </script>
+</body>
+</html>

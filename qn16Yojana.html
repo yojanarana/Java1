@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Odd or Even</title>
+</head>
+<body>
+  <h2>Odd or Even Numbers (0 to 15)</h2>
+  <pre id="result"></pre>
+
+  <script>
+    let output = "";
+
+    for (let i = 0; i <= 15; i++) {
+      if (i % 2 == 0) {
+        output += i + " is even\n";
+      } else {
+        output += i + " is odd\n";
+      }
+    }
+
+    document.getElementById("result").textContent = output;
+  </script>
+</body>
+</html>

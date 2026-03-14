@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ten Most Frequent Words</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 10px;
+      font-size: 14px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px 16px;
+    }
+    #output {
+      margin-top: 20px;
+      font-weight: bold;
+      color: teal;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <h2>Ten Most Frequent Words</h2>
+
+  <form id="wordForm">
+    <label for="text">Enter your text:</label><br>
+    <textarea id="text" required></textarea><br>
+    <button type="submit">Analyze</button>
+  </form>
+
+  <div id="output"></div>
+
+  <script>
+    function tenMostFrequentWords(input) {
+      const words = input
+        .toLowerCase()
+        .replace(/[^\w\s]/g, '') 
+        .split(/\s+/); 
+
+      const frequency = {};
+
+      words.forEach(word => {
+        if (word) {
+          frequency[word] = (frequency[word] || 0) + 1;
+        }
+      });
+
+      const sorted = Object.entries(frequency)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 10);
+
+      return sorted;
+    }
+
+    document.getElementById("wordForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const inputText = document.getElementById("text").value;
+      const result = tenMostFrequentWords(inputText);
+
+      let output = "Most Frequent Words:\n";
+      result.forEach(([word, count], index) => {
+        output += `${index + 1}. ${word} — ${count} times\n`;
+      });
+
+      document.getElementById("output").textContent = output;
+    });
+  </script>
+</body>
+</html>

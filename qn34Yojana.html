@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Analog Clock</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #3498db;
+      margin: 0;
+    }
+    .clock {
+      width: 300px;
+      height: 300px;
+      border: 8px solid black;
+      border-radius: 50%;
+      position: relative;
+      background: white;
+    }
+    .number {
+      position: absolute;
+      font-size: 20px;
+      font-weight: bold;
+      transform: translate(-50%, -50%);
+    }
+    .hand {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      transform-origin: bottom;
+      transform: translateX(-50%);
+    }
+    .hour {
+      width: 6px;
+      height: 70px;
+      background: black;
+    }
+    .minute {
+      width: 4px;
+      height: 100px;
+      background: black;
+    }
+    .second {
+      width: 2px;
+      height: 120px;
+      background: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock" id="clock">
+    <!-- Numbers -->
+    <div class="number" style="top: 20px; left: 150px;">12</div>
+    <div class="number" style="top: 55px; left: 240px;">1</div>
+    <div class="number" style="top: 110px; left: 280px;">2</div>
+    <div class="number" style="top: 180px; left: 280px;">3</div>
+    <div class="number" style="top: 245px; left: 240px;">4</div>
+    <div class="number" style="top: 280px; left: 150px;">5</div>
+    <div class="number" style="top: 245px; left: 60px;">6</div>
+    <div class="number" style="top: 180px; left: 20px;">7</div>
+    <div class="number" style="top: 110px; left: 20px;">8</div>
+    <div class="number" style="top: 55px; left: 60px;">9</div>
+    <div class="number" style="top: 30px; left: 90px;">10</div>
+    <div class="number" style="top: 30px; left: 210px;">11</div>
+
+    <!-- Hands -->
+    <div class="hand hour" id="hourHand"></div>
+    <div class="hand minute" id="minuteHand"></div>
+    <div class="hand second" id="secondHand"></div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const sec = now.getSeconds();
+      const min = now.getMinutes();
+      const hr = now.getHours();
+
+      const secDeg = sec * 6; 
+      const minDeg = min * 6 + sec * 0.1; 
+      const hrDeg = hr * 30 + min * 0.5; 
+
+      document.getElementById("secondHand").style.transform = `translateX(-50%) rotate(${secDeg}deg)`;
+      document.getElementById("minuteHand").style.transform = `translateX(-50%) rotate(${minDeg}deg)`;
+      document.getElementById("hourHand").style.transform = `translateX(-50%) rotate(${hrDeg}deg)`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock(); // initial call
+  </script>
+</body>
+</html>

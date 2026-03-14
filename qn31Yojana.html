@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Number Marker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      text-align: center;
+    }
+    input {
+      padding: 8px;
+      width: 200px;
+      font-size: 16px;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 16px;
+      margin-left: 10px;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+      justify-content: center;
+    }
+    .box {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+      color: white;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2> Number Marker</h2>
+  <input type="number" id="limit" placeholder="Enter a number" min="1">
+  <button onclick="generateNumbers()">Generate</button>
+
+  <div class="container" id="output"></div>
+
+  <script>
+    function isPrime(num) {
+      if (num < 2) return false;
+      for (let i = 2; i <= Math.sqrt(num); i++) {
+        if (num % i === 0) return false;
+      }
+      return true;
+    }
+
+    function generateNumbers() {
+      const limit = parseInt(document.getElementById("limit").value);
+      const output = document.getElementById("output");
+      output.innerHTML = "";
+
+      for (let i = 1; i <= limit; i++) {
+        const box = document.createElement("div");
+        box.className = "box";
+        box.textContent = i;
+
+        if (isPrime(i)) {
+          box.style.backgroundColor = "red";
+        } else if (i % 2 === 0) {
+          box.style.backgroundColor = "green";
+        } else {
+          box.style.backgroundColor = "goldenrod";
+        }
+
+        output.appendChild(box);
+      }
+    }
+  </script>
+
+</body>
+</html>
